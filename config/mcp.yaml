@@ -1,0 +1,132 @@
+# ===============================
+# MODEL / EXECUTION SETTINGS
+# ===============================
+model:
+  provider: openai
+  default_model: gpt-4o-mini
+  max_context_tokens: 28000
+  max_output_tokens: 1200
+
+  temperature:
+    parser: 0.0
+    intent: 0.2
+    tone: 0.3
+    drafter: 0.7
+    reviewer: 0.1
+
+## Below are not implemented
+   
+
+# ===============================
+# AGENT CONTRACTS
+# ===============================
+agents:
+
+  input_parser:
+    output_format: json
+    required_fields:
+      - summary
+      - key_points
+      - entities
+    strict_json: true
+
+  intent_detection:
+    allowed_intents:
+      - follow_up
+      - delay_notification
+      - request
+      - complaint
+      - information
+      - apology
+      - escalation
+    confidence_threshold: 0.6
+
+  tone_stylist:
+    allowed_tones:
+      - formal
+      - casual
+      - assertive
+    default_tone: formal
+    tone_lock: false   # user can override
+
+  draft_writer:
+    require_greeting: true
+    require_signoff: true
+    signoff_style: professional
+    max_paragraphs: 5
+
+  personalization:
+    fields:
+      - sender_name
+      - sender_role
+      - company
+      - writing_style
+    fallback_style: concise
+
+  review:
+    checks:
+      - grammar
+      - tone_alignment
+      - clarity
+      - professionalism
+    auto_fix: true
+    reject_if_failed: true
+
+# ===============================
+# ROUTING & FALLBACK (LANGGRAPH)
+# ===============================
+routing:
+  retry:
+    enabled: true
+    max_attempts: 2
+    retry_on:
+      - invalid_json
+      - tone_mismatch
+      - low_confidence
+    strategy:
+      - reduce_temperature
+      - re_prompt_with_constraints
+
+  fallback:
+    on_failure:
+      - use_previous_draft
+      - switch_to_formal_tone
+
+# ===============================
+# UI BEHAVIOR
+# ===============================
+ui:
+  tone_selector: true
+  context_editor: true
+  preview_enabled: true
+  export:
+    email: true
+    pdf: optional
+
+# ===============================
+# MEMORY & PERSONALIZATION
+# ===============================
+memory:
+  store_user_edits: true
+  store_tone_changes: true
+  store_intent_overrides: true
+  learning_enabled: true
+
+  personalization_weight:
+    recent_edits: 0.7
+    historical_profile: 0.3
+
+  retention_days: 30
+
+# ===============================
+# SAFETY / GUARDRAILS
+# ===============================
+guardrails:
+  block_content:
+    - abusive_language
+    - hate_speech
+    - sensitive_personal_data
+    - legal_advice
+  enforce:
+    - email_safe_output
+    - professional_language

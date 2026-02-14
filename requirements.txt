@@ -1,0 +1,12 @@
+streamlit
+langchain>=0.2
+langgraph
+langchain-openai
+langchain-cohere
+openai
+pyyaml
+pydantic
+
+
+##pip install streamlit
+##pip install langchain-core langchain langchain-openai

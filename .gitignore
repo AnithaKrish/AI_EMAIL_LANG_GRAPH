@@ -1,0 +1,33 @@
+@"
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.local
+
+# Data
+db/
+*.json
+!config/
+
+# System
+.DS_Store
+Thumbs.db
+"@ | Out-File -Path ".gitignore" -Encoding UTF8
